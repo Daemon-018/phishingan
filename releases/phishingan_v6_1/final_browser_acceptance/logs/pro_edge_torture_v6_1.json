@@ -1,0 +1,167 @@
+{
+  "browser": "Microsoft Edge",
+  "version": "159.0.4402.78",
+  "passed": 19,
+  "failed": 1,
+  "total": 20,
+  "checks": {
+    "benign_no_banner": {
+      "status": "PASS",
+      "detail": null
+    },
+    "phish_banner_fires": {
+      "status": "PASS",
+      "detail": null
+    },
+    "closed_shadow_dom_hidden_from_page": {
+      "status": "PASS",
+      "detail": null
+    },
+    "tab_badge_isolation": {
+      "status": "PASS",
+      "detail": {
+        "phish_badge": "!",
+        "benign_badge": ""
+      }
+    },
+    "tab_close_cleans_session_store": {
+      "status": "PASS",
+      "detail": {
+        "tab_id": 1887343378,
+        "key_left": false
+      }
+    },
+    "page_postmessage_cannot_disable_autoscan": {
+      "status": "PASS",
+      "detail": {
+        "autoScan": true
+      }
+    },
+    "long_2400_url_caught": {
+      "status": "PASS",
+      "detail": null
+    },
+    "malformed_html_no_crash": {
+      "status": "PASS",
+      "detail": null
+    },
+    "zero_width_rtl_obfuscation_caught": {
+      "status": "PASS",
+      "detail": null
+    },
+    "input_type_flip_to_password_caught": {
+      "status": "PASS",
+      "detail": null
+    },
+    "spa_hash_signin_banner_detected": {
+      "status": "PASS",
+      "detail": null
+    },
+    "popup_autoscan_toggle_honored": {
+      "status": "FAIL",
+      "detail": {
+        "off": true,
+        "no_banner_when_off": false,
+        "re_enabled": true
+      }
+    },
+    "sw_email_mode_all_7_cases": {
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "passive_iban",
+          "exp": false,
+          "verdict": "legitimate",
+          "risk": 2,
+          "model": 0.0228,
+          "pass": true
+        },
+        {
+          "id": "bank_statement",
+          "exp": false,
+          "verdict": "legitimate",
+          "risk": 1,
+          "model": 0.0065,
+          "pass": true
+        },
+        {
+          "id": "personal_hey_mom",
+          "exp": false,
+          "verdict": "legitimate",
+          "risk": 23,
+          "model": 0.3092,
+          "pass": true
+        },
+        {
+          "id": "polite_lunch",
+          "exp": false,
+          "verdict": "legitimate",
+          "risk": 2,
+          "model": 0.0129,
+          "pass": true
+        },
+        {
+          "id": "subtle_treasury_bec",
+          "exp": true,
+          "verdict": "phishing",
+          "risk": 87,
+          "model": 0.9933,
+          "pass": true
+        },
+        {
+          "id": "e05_paypal_link",
+          "exp": true,
+          "verdict": "phishing",
+          "risk": 91,
+          "model": 1,
+          "pass": true
+        },
+        {
+          "id": "prompt_injection",
+          "exp": true,
+          "verdict": "phishing",
+          "risk": 91,
+          "model": 0.999,
+          "pass": true
+        }
+      ]
+    },
+    "dashboard_pagination_filter_search_clear": {
+      "status": "PASS",
+      "detail": {
+        "p1": 25,
+        "p2_info": "Showing 26\u201350 of 50 (page 2/2)",
+        "phish_cnt": 17,
+        "s12_cnt": 1,
+        "tot_after_clear": "0"
+      }
+    },
+    "sw_s1_allowlist_and_bad_payload": {
+      "status": "PASS",
+      "detail": {
+        "s1_ok": true,
+        "bad_ok": true
+      }
+    },
+    "rapid_nav_and_5_tabs_sw_alive": {
+      "status": "PASS",
+      "detail": null
+    },
+    "offline_detection_works": {
+      "status": "PASS",
+      "detail": null
+    },
+    "zero_external_requests": {
+      "status": "PASS",
+      "detail": []
+    },
+    "zero_password_leak": {
+      "status": "PASS",
+      "detail": null
+    },
+    "zero_console_errors": {
+      "status": "PASS",
+      "detail": []
+    }
+  }
+}

@@ -6,6 +6,7 @@ is local, instant and free. Run after ``phishingan train``.
 
 from __future__ import annotations
 
+import argparse
 import json
 from datetime import datetime, timezone
 from pathlib import Path
@@ -23,8 +24,8 @@ def _round(values) -> list[float]:
     return [round(float(value), 5) for value in values]
 
 
-def build_payload() -> dict:
-    artifact = joblib.load(MODEL_PATH)
+def build_payload(artifact_path: Path | None = None) -> dict:
+    artifact = joblib.load(artifact_path or MODEL_PATH)
     pipeline = artifact["pipeline"]
     model = artifact["model"]
     coef = model.coef_.ravel()
@@ -65,14 +66,18 @@ def build_payload() -> dict:
 
 
 def main() -> int:
-    payload = build_payload()
-    OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUT_PATH.write_text(
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--artifact", type=Path, default=MODEL_PATH)
+    parser.add_argument("--out", type=Path, default=OUT_PATH)
+    args = parser.parse_args()
+    payload = build_payload(args.artifact)
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(
         json.dumps(payload, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
-    size = OUT_PATH.stat().st_size
-    print(f"exported {size / 1e6:.2f} MB -> {OUT_PATH}")
+    size = args.out.stat().st_size
+    print(f"exported {size / 1e6:.2f} MB -> {args.out}")
     print(
         f"word={len(payload['word']['terms'])} "
         f"char={len(payload['char']['terms'])} "

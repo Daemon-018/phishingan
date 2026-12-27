@@ -1,11 +1,12 @@
 import { createRequire } from "module";
+import { fileURLToPath } from "url";
 import fs from "fs";
 import path from "path";
 
 const require = createRequire(import.meta.url);
 require("../extension/lib/phishingan.js");
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const model = JSON.parse(fs.readFileSync(path.join(root, "extension/model/model.json"), "utf8"));
 globalThis.PhishinGAN.setModel(model);
 

@@ -1,0 +1,45 @@
+{
+  "browser": "Microsoft Edge",
+  "extension_dir": "C:\\Users\\DURGA\\.gemini\\antigravity\\scratch\\phishingan\\releases\\phishingan_v6_1\\extension",
+  "browser_version": "159.0.4402.78",
+  "ext_id": "phpoidhleeffcgbmfomjjjalhngealcj",
+  "model_load_ms": 2437.0,
+  "benign_no_banner": true,
+  "phish_banner_ms": 1750.0,
+  "phish_banner_present": true,
+  "page_xss_fired": false,
+  "spa": {
+    "pushState_banner_detected": true,
+    "safe_nav_banner_removed": true
+  },
+  "popup": {
+    "footer": "PhishinGAN 6.1.0 \u00b7 Model v6.1 \u00b7 runs offline",
+    "unlabeled": 0,
+    "overflow_x": false
+  },
+  "dashboard": {
+    "dash_xss_fired": false,
+    "warm_reload_50_ms": [
+      343.0,
+      454.0,
+      281.0,
+      297.0,
+      281.0
+    ],
+    "warm_reload_median_ms": 297.0,
+    "page1_rows": 25,
+    "search_site12_rows": 1,
+    "unlabeled": 0
+  },
+  "sw_security": {
+    "blocks_proto": true,
+    "blocks_sync": true,
+    "invalid_payload_rejected": true
+  },
+  "multi_tab_sw_alive": true,
+  "privacy": {
+    "external_requests": [],
+    "pw_leak": false
+  },
+  "console_errors": []
+}

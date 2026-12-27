@@ -1,0 +1,9 @@
+{
+  "browser": "Google Chrome",
+  "version": "159.0.8154.113",
+  "method": "Playwright --load-extension",
+  "browser_launched": true,
+  "sw_loaded": false,
+  "status": "BLOCKED",
+  "reason": "Service worker did not load via CLI --load-extension (expected on Chrome 137+): BrowserContext.wait_for_event: Timeout 10000ms exceeded while waiting for event \"serviceworker\""
+}

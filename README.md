@@ -18,9 +18,24 @@ No API keys. No accounts. No page text leaves your browser.
 [![Firefox 115+](https://img.shields.io/badge/Firefox-115%2B-FF7139?style=flat-square&logo=firefoxbrowser&logoColor=white)](#firefox)
 [![No API keys](https://img.shields.io/badge/offline-no%20API%20keys-3dd68c?style=flat-square)](#privacy)
 [![License MIT](https://img.shields.io/badge/license-MIT-7ea6ff?style=flat-square)](LICENSE)
-[![Release](https://img.shields.io/github/v/release/Daemon-018/phishingan?style=flat-square)](https://github.com/Daemon-018/phishingan/releases/latest)
+[![Version 6.1.0](https://img.shields.io/badge/version-6.1.0-22d3a5?style=flat-square)](docs/V6_1_RELEASE_NOTES.md)
 
 </div>
+
+---
+
+## What's new in 6.1.0
+
+PhishinGAN **6.1.0** keeps the entire detector local and fast while cutting false alarms on normal human email and tightening URL/BEC checks:
+
+- **Fewer false alarms on everyday mail:** Balanced training data removed runaway weights on short polite greetings, personal notes, passive IBAN references, and bank statements — without hardcoding safe phrases.
+- **Exact Python/JS model parity:** Aligned query-string `@` handling across training and browser inference (**100.000% parity over 2,500 test cases**, `0` mismatches over `0.02`).
+- **Stronger URL & BEC protection:** Detects octal/hex/decimal/shorthand IPs, hyphenated shortener lookalikes, dangerous URI schemes (`javascript:`, `vbscript:`, executable `ftp://`), `#fragment` brand lures, and subtle treasury/IBAN payment-redirection requests.
+- **SPA dynamic login watching:** Lightweight debounced `MutationObserver` catches password forms injected via `pushState`, `hashchange`, or input `type` flips.
+- **Built-in local dashboard & feedback queue:** View real local scan stats, search and filter paginated history, and save false-positive or missed-threat reports on-device without auto-whitelisting.
+- **Faster on modest hardware:** ~**12 ms** median for 500-link page scans and **297 ms** median 50-row dashboard reload on a dual-core Celeron N4500.
+
+Full details: [Release Notes](docs/V6_1_RELEASE_NOTES.md) · [Validation Summary](docs/V6_1_VALIDATION_SUMMARY.md) · [Changelog](CHANGELOG.md) · [Privacy Policy](PRIVACY.md)
 
 ---
 

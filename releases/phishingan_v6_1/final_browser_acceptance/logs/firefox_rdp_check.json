@@ -1,0 +1,23 @@
+{
+  "browser": "Mozilla Firefox",
+  "version": "162.0.2",
+  "method": "RDP installTemporaryAddon (manifest.firefox.json staged copy)",
+  "addon_dir": "C:\\Users\\DURGA\\.gemini\\antigravity\\scratch\\phishingan\\releases\\phishingan_v6_1\\final_browser_acceptance\\ff_stage",
+  "rdp_port": 49925,
+  "rdp_ready_ms": 1532.0,
+  "rdp_greeting": {
+    "applicationType": "browser",
+    "traits_ok": true
+  },
+  "addons_actor": "server1.conn0.addonsActor2",
+  "install_reply": {
+    "addon": {
+      "id": "phishingan@example.com",
+      "actor": false
+    },
+    "from": "server1.conn0.addonsActor2"
+  },
+  "status": "PASS_INSTALL_ONLY",
+  "addon_id": "phishingan@example.com",
+  "interactive_ui_e2e": "BLOCKED (no Playwright/Marionette interactive extension UI automation in this environment)"
+}

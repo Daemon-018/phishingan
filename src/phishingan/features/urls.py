@@ -16,7 +16,10 @@ TLD_PATTERN = (
     "xyz|top|club|live|icu|vip|work|link|click|support|help|finance|bank|"
     "secure|account|update|verify|zip|mov|cam|rest|fit|buzz|monster|quest|"
     "sbs|cfd|lgbt|gq|tk|ml|cf|ga|gov|edu|mil|int|us|uk|in|au|ca|de|fr|es|"
-    "it|nl|ru|cn|jp|br|za|ae|sg|example"
+    "it|nl|ru|cn|jp|br|za|ae|sg|hk|tw|kr|pl|ch|se|no|fi|dk|be|at|pt|cz|hu|"
+    "ro|gr|tr|ua|il|nz|mx|ar|cl|id|th|ph|vn|my|pk|bd|sa|eg|ng|ke|pro|tech|"
+    "cloud|space|fun|pw|cc|ws|bz|su|to|me|tv|ly|gl|st|sh|im|fm|login|auth|"
+    "pay|wallet|example|test|invalid"
 )
 
 URL_RE = re.compile(

@@ -323,7 +323,27 @@ def extract_features(text: str) -> dict[str, float]:
     return feats
 
 
-def rule_signals(feats: dict[str, float]) -> list[dict]:
+_NEGATED_CREDENTIAL_RE = re.compile(
+    r"(?:never|do not|don't|don’t|no|not)\s+(?:ever\s+)?(?:to\s+)?"
+    r"(?:share|give|send|disclose|provide|enter|confirm|verify|submit|request|ask\s+for|require|reset)\b"
+    r"|no\s+(?:password\s+)?(?:reset|verification|action|payment|credentials?)\s+(?:is\s+)?(?:required|needed)"
+    r"|never\s+(?:ask|request)",
+    re.IGNORECASE,
+)
+_CREDENTIAL_COERCION_RE = re.compile(
+    r"(urgent|immediately|24 hours|48 hours|suspended|locked|terminated|deactivated|final notice|"
+    r"confirm your (?:password|credentials)|enter your (?:password|credentials))",
+    re.IGNORECASE,
+)
+
+
+def is_negated_credential_context(text: str) -> bool:
+    """True when credential words appear in an explicit advisory or negative notice."""
+    value = str(text or "")
+    return bool(_NEGATED_CREDENTIAL_RE.search(value) and not _CREDENTIAL_COERCION_RE.search(value))
+
+
+def rule_signals(feats: dict[str, float], text: str = "") -> list[dict]:
     """Turn intent features into weighted, human-readable signals."""
     signals: list[dict] = []
 
@@ -340,7 +360,7 @@ def rule_signals(feats: dict[str, float]) -> list[dict]:
             }
         )
 
-    cred = feats.get("lex_credential_hits", 0)
+    cred = 0 if is_negated_credential_context(text) else feats.get("lex_credential_hits", 0)
     if cred >= 2:
         add("credential", "Requests credentials or payment data", 3.0, f"{int(cred)} credential-related phrases found")
     elif cred >= 1:

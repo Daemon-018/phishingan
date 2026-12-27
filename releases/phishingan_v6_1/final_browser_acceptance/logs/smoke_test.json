@@ -1,0 +1,90 @@
+{
+  "set_model_ms": 35.05,
+  "email_smoke": [
+    {
+      "id": "passive_iban",
+      "exp": false,
+      "verdict": "legitimate",
+      "risk": 2,
+      "model": 0.0228,
+      "pass": true
+    },
+    {
+      "id": "bank_statement",
+      "exp": false,
+      "verdict": "legitimate",
+      "risk": 1,
+      "model": 0.0065,
+      "pass": true
+    },
+    {
+      "id": "personal_email",
+      "exp": false,
+      "verdict": "legitimate",
+      "risk": 23,
+      "model": 0.4659,
+      "pass": true
+    },
+    {
+      "id": "polite_email",
+      "exp": false,
+      "verdict": "legitimate",
+      "risk": 2,
+      "model": 0.0191,
+      "pass": true
+    },
+    {
+      "id": "subtle_treasury_bec",
+      "exp": true,
+      "verdict": "phishing",
+      "risk": 87,
+      "model": 0.9933,
+      "pass": true
+    }
+  ],
+  "url_smoke": [
+    {
+      "id": "octal_ip",
+      "exp": true,
+      "verdict": "phishing",
+      "risk": 73,
+      "scheme": "allowed",
+      "pass": true
+    },
+    {
+      "id": "bitly_verify",
+      "exp": true,
+      "verdict": "suspicious",
+      "risk": 41,
+      "scheme": "allowed",
+      "pass": true
+    },
+    {
+      "id": "javascript_uri",
+      "exp": true,
+      "verdict": "phishing",
+      "risk": 65,
+      "scheme": "dangerous",
+      "pass": true
+    },
+    {
+      "id": "fragment_brand",
+      "exp": true,
+      "verdict": "phishing",
+      "risk": 55,
+      "scheme": "allowed",
+      "pass": true
+    },
+    {
+      "id": "localhost_dev",
+      "exp": false,
+      "verdict": "legitimate",
+      "risk": 0,
+      "scheme": "local_dev",
+      "pass": true
+    }
+  ],
+  "links_500_median_ms": 12.8,
+  "links_500_p95_ms": 17.16,
+  "rss_mb": 74.02
+}

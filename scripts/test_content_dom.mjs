@@ -1,8 +1,9 @@
 import { JSDOM } from "jsdom";
+import { fileURLToPath } from "url";
 import fs from "fs";
 import path from "path";
 
-const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const source = fs.readFileSync(path.join(root, "extension/content.js"), "utf8");
 
 function runScenario(name, { url, html, expect }) {

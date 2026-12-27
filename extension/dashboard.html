@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PhishinGAN 6.1 — Security Dashboard</title>
+    <style>
+      :root {
+        --bg: #080d18;
+        --panel: #0f172a;
+        --border: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --green: #22d3a5;
+        --cyan: #22d3ee;
+        --amber: #f59e0b;
+        --red: #f43f5e;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 20px 48px; }
+      header {
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+        gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px;
+      }
+      .brand { display: flex; align-items: center; gap: 12px; }
+      .logo {
+        width: 38px; height: 38px; border-radius: 10px;
+        background: rgba(34, 211, 165, 0.14); border: 1px solid rgba(34, 211, 165, 0.35);
+        display: grid; place-items: center; color: var(--green); font-weight: 700;
+      }
+      h1 { margin: 0; font-size: 20px; }
+      .sub { margin: 0; color: var(--muted); font-size: 13px; }
+      .pill {
+        font-size: 12px; padding: 5px 12px; border-radius: 999px;
+        background: rgba(34, 211, 165, 0.12); color: var(--green);
+        border: 1px solid rgba(34, 211, 165, 0.3);
+      }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; margin-bottom: 24px; }
+      .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+      .kpi-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+      .kpi-val { font-size: 28px; font-weight: 700; margin-top: 6px; }
+      .section { margin-bottom: 24px; }
+      .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+      h2 { margin: 0; font-size: 16px; }
+      button, select, input[type="search"] {
+        background: #172136; color: var(--text); border: 1px solid var(--border);
+        border-radius: 8px; padding: 7px 12px; font-size: 13px;
+      }
+      button, select { cursor: pointer; }
+      input[type="search"] { min-width: 210px; }
+      button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+      .pager { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 12px; color: var(--muted); }
+      .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+      button:hover { border-color: var(--cyan); }
+      .danger { color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; font-size: 12px; }
+      .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+      .b-phishing { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+      .b-suspicious { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.4); }
+      .b-legitimate { background: rgba(34, 211, 165, 0.14); color: #6ee7b7; border: 1px solid rgba(34, 211, 165, 0.35); }
+      .muted { color: var(--muted); font-size: 13px; }
+      .row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); }
+      .row:last-child { border-bottom: none; }
+      .empty { color: var(--muted); text-align: center; padding: 20px; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden="true">PG</div>
+          <div>
+            <h1>PhishinGAN 6.1 Security Dashboard</h1>
+            <p class="sub">Local-first protection · Real on-device statistics · Zero telemetry</p>
+          </div>
+        </div>
+        <span class="pill">Protection Active (Offline)</span>
+      </header>
+
+      <section class="grid" aria-label="Local security statistics">
+        <div class="card"><div class="kpi-label">Total Scans</div><div class="kpi-val" id="stat-total">0</div></div>
+        <div class="card"><div class="kpi-label">Phishing Detected</div><div class="kpi-val" style="color:var(--red)" id="stat-threats">0</div></div>
+        <div class="card"><div class="kpi-label">Suspicious Alerts</div><div class="kpi-val" style="color:var(--amber)" id="stat-suspicious">0</div></div>
+        <div class="card"><div class="kpi-label">Email Scans</div><div class="kpi-val" style="color:var(--cyan)" id="stat-emails">0</div></div>
+        <div class="card"><div class="kpi-label">URL / Page Scans</div><div class="kpi-val" style="color:var(--green)" id="stat-urls">0</div></div>
+      </section>
+
+      <section class="card section">
+        <div class="section-head">
+          <h2>Recent Local Detections</h2>
+          <div class="controls">
+            <input id="search-history" type="search" placeholder="Search host, URL, or reason…" aria-label="Search recent detections" />
+            <select id="filter-verdict" aria-label="Filter detections by verdict">
+              <option value="all">All verdicts</option>
+              <option value="phishing">Phishing</option>
+              <option value="suspicious">Suspicious</option>
+              <option value="legitimate">Safe</option>
+            </select>
+            <button id="clear-history" class="danger" type="button">Clear history</button>
+          </div>
+        </div>
+        <div id="history-wrap"></div>
+        <div id="history-pager" class="pager" hidden>
+          <span id="pager-info"></span>
+          <div class="controls">
+            <button id="page-prev" type="button" aria-label="Previous history page">Prev</button>
+            <button id="page-next" type="button" aria-label="Next history page">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card section">
+        <div class="section-head">
+          <h2>Feedback Review Queue (Local Only)</h2>
+          <button id="clear-feedback" class="danger" type="button">Clear feedback</button>
+        </div>
+        <p class="muted" style="margin-top:0">
+          Reported false positives and missed threats stay on your device for review. Clicking "Report false positive" never automatically whitelists a website or retrains the model.
+        </p>
+        <div id="feedback-wrap"></div>
+      </section>
+
+      <section class="card section">
+        <h2>Privacy &amp; Settings</h2>
+        <div class="row">
+          <span><strong>Auto-scan pages</strong><br /><span class="muted">Inspect email and login pages automatically when opened.</span></span>
+          <input id="opt-autoscan" type="checkbox" aria-label="Enable auto-scan" />
+        </div>
+        <div class="row">
+          <span><strong>Desktop notifications</strong><br /><span class="muted">Show browser notifications for high-risk phishing verdicts.</span></span>
+          <input id="opt-notifications" type="checkbox" aria-label="Enable desktop notifications" />
+        </div>
+        <div class="row">
+          <span><strong>External telemetry / email uploads</strong><br /><span class="muted">Disabled by default. Email bodies and form passwords are never collected.</span></span>
+          <span class="badge b-legitimate">OFF</span>
+        </div>
+      </section>
+
+      <p class="muted">PhishinGAN 6.1.0 · Local TF-IDF + Calibrated Logistic Regression (V6.1) · Sender auth headers display UNKNOWN when unavailable. Scores are heuristic/model risk indicators, not guaranteed real-world probabilities.</p>
+    </div>
+    <script src="dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,66 @@
+{
+  "version": "6.1.0",
+  "date": "2026-12-25",
+  "verdict": "B. APPROVED WITH DOCUMENTED RESTRICTIONS",
+  "v6_supplied_hash_mismatch_reported": true,
+  "v6_actual_model_sha256": "21FD6354C6E4E3058C1CE46A708B32314241EB1A228A396BC0BA5318C51B45FC",
+  "protected_files_checked": 19,
+  "protected_drift_count": 0,
+  "model_id": "phishingan-6.1-logreg_c3.0",
+  "model_json_sha256": "F0A598779628A0E18443E34FF51831B9BAF8CF078C994CC160FF9785D3A1ED90",
+  "dataset_v6_1_rows": 28077,
+  "targeted_suite_overlap": 0,
+  "key_probes": {
+    "AUDIT-06": { "verdict": "legitimate", "risk": 18, "model": 0.2243 },
+    "AUDIT-08": { "verdict": "legitimate", "risk": 2, "model": 0.0126 },
+    "AUDIT-07": { "verdict": "legitimate", "risk": 7, "model": 0.0886 },
+    "P6-FIN-02": { "verdict": "legitimate", "risk": 1, "model": 0.0166 },
+    "P6-PER-07": { "verdict": "legitimate", "risk": 1, "model": 0.0178 },
+    "E-ATK-03": { "verdict": "phishing", "risk": 86, "model": 0.9868 }
+  },
+  "iban_suite_60": { "tp": 20, "tn": 39, "fp": 1, "fn": 0, "recall": 1.0, "fpr": 0.025, "accuracy": 0.9833, "fps": ["IB-AMB-01"] },
+  "bank_statement_suite_80": { "tp": 27, "tn": 53, "fp": 0, "fn": 0, "recall": 1.0, "fpr": 0.0, "accuracy": 1.0 },
+  "v4_holdout_1300": {
+    "url_bare_page": { "tp": 200, "tn": 200, "fp": 0, "fn": 0 },
+    "url_login_page": { "tp": 200, "tn": 200, "fp": 0, "fn": 0 },
+    "email": { "tp": 200, "tn": 300, "fp": 0, "fn": 0 },
+    "ai": { "tp": 100, "tn": 100, "fp": 0, "fn": 0 },
+    "html": { "tp": 50, "tn": 50, "fp": 0, "fn": 0 },
+    "malformed_no_crash": { "tn": 100, "crashes": 0 }
+  },
+  "v1_legacy": {
+    "url": { "tp": 45, "tn": 12, "fp": 3, "fn": 0, "fps": ["U46", "U47", "U53"] },
+    "email": { "tp": 48, "tn": 6, "fp": 1, "fn": 0, "fps": ["E51 risk=30 model=0.3002"], "e05": { "verdict": "phishing", "risk": 55, "url_risk": 55 } }
+  },
+  "parity_2500": {
+    "cases_tested": 2500,
+    "tolerance": 0.02,
+    "max_abs_diff": 0.001056,
+    "mean_abs_diff": 0.000002,
+    "p99_abs_diff": 0.000025,
+    "mismatches_over_tol": 0,
+    "parity_rate": 1.0,
+    "label_disagreements_at_0_48": 0
+  },
+  "edge_e2e_159_0_4402_78": {
+    "model_load_ms": 4312.0,
+    "warm_banner_ms": 1828.0,
+    "page_xss_fired": false,
+    "spa_pushState_banner_detected": true,
+    "dashboard_50_warm_reload_ms": [469.0, 297.0, 297.0, 297.0, 265.0],
+    "dashboard_50_warm_median_ms": 297.0,
+    "popup_unlabeled": 0,
+    "external_requests": 0,
+    "pw_leak": false,
+    "console_errors": 0
+  },
+  "node_perf": {
+    "stress_500_links_30runs_ms": { "min": 10.245, "median": 11.716, "avg": 12.505, "p95": 13.302, "max": 36.928 },
+    "rss_mb": 79.52
+  },
+  "browser_status": {
+    "edge_159_0_4402_78": "PASS",
+    "chrome_159_0_8154_113_cli": "BLOCKED",
+    "firefox_162_0_2": "BLOCKED"
+  }
+}

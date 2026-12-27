@@ -52,8 +52,11 @@
   }
 
   let lastScannedText = "";
+  let lastScannedUrl = "";
+  let lastHadPassword = false;
   let scanning = false;
   let autoTimer = null;
+  let observerAttached = false;
 
   function registrable(host) {
     const suffixes = new Set([
@@ -202,12 +205,15 @@
           font-size: 11px; color: #e8eef7; border: 1px solid rgba(255,255,255,0.15);
           background: rgba(255,255,255,0.05); border-radius: 999px; padding: 2px 7px;
         }
-        .actions { flex: none; display: flex; gap: 6px; align-items: center; }
+        .actions { flex: none; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         button {
           font: inherit; cursor: pointer; border-radius: 7px; padding: 5px 9px;
           border: 1px solid rgba(255,255,255,0.22); background: transparent; color: #e8eef7;
         }
-        button:hover { background: rgba(255,255,255,0.08); }
+        button.back { background: ${accent}; color: #1b0b10; border-color: transparent; font-weight: 600; }
+        button:hover { opacity: 0.92; }
+        button:focus-visible { outline: 2px solid #22d3ee; outline-offset: 2px; }
+        .hint { margin: 6px 0 0; font-size: 11px; color: #9fb0c7; }
         .dismiss { border-color: transparent; color: #9fb0c7; font-size: 16px; line-height: 1; padding: 2px 6px; }
       </style>
       <div class="bar" role="alert">
@@ -225,14 +231,20 @@
           <ul class="reasons">
             ${reasons.map((reason) => `<li>${escapeHtml(reason.label)}</li>`).join("")}
           </ul>
+          <p class="hint">False positive? Open the PhishinGAN toolbar icon to report it locally.</p>
         </div>
         <div class="actions">
+          <button type="button" class="back">Return to safety</button>
           <button type="button" class="rescan">Rescan</button>
           <button type="button" class="dismiss" aria-label="Dismiss warning">×</button>
         </div>
       </div>
     `;
 
+    shadow.querySelector(".back").addEventListener("click", () => {
+      if (window.history.length > 1) window.history.back();
+      else window.location.assign("about:blank");
+    });
     shadow.querySelector(".dismiss").addEventListener("click", removeBanner);
     shadow.querySelector(".rescan").addEventListener("click", () => scanPage(true));
     document.documentElement.appendChild(host);
@@ -250,11 +262,21 @@
   function scanPage(force) {
     if (scanning) return;
     const payload = extractPage();
-    if (!force && payload.text === lastScannedText) return;
-    if (!payload.text && !payload.forms.length) return;
+    const hasPw = payload.forms.some((form) => form.hasPassword);
+    if (
+      !force &&
+      payload.text === lastScannedText &&
+      payload.url === lastScannedUrl &&
+      hasPw === lastHadPassword
+    ) {
+      return;
+    }
+    if (!payload.text && !payload.forms.length && !payload.url) return;
 
     scanning = true;
     lastScannedText = payload.text;
+    lastScannedUrl = payload.url;
+    lastHadPassword = hasPw;
     chrome.runtime.sendMessage({ type: "SCAN_PAGE", payload }, (result) => {
       scanning = false;
       if (chrome.runtime.lastError) return;
@@ -262,18 +284,62 @@
     });
   }
 
+  function scheduleSpaCheck() {
+    clearTimeout(autoTimer);
+    autoTimer = setTimeout(() => {
+      const hasPassword = Boolean(document.querySelector('input[type="password"]'));
+      const urlChanged = location.href !== lastScannedUrl;
+      if (hasPassword && (!lastHadPassword || urlChanged)) {
+        scanPage(false);
+      } else if (!hasPassword && lastHadPassword && urlChanged) {
+        lastHadPassword = false;
+        removeBanner();
+        lastScannedUrl = location.href;
+      } else if (urlChanged && !isEmailHost(location.hostname)) {
+        lastScannedUrl = location.href;
+      }
+    }, 350);
+  }
+
+  function isOwnBannerMutation(mutations) {
+    for (const m of mutations) {
+      if (m.type === "attributes") {
+        if (m.target && m.target.id !== BANNER_ID) return false;
+        continue;
+      }
+      if (m.target && m.target.id === BANNER_ID) continue;
+      if (m.addedNodes && m.addedNodes.length) {
+        for (const node of m.addedNodes) {
+          if (node.nodeType === 1 && node.id !== BANNER_ID) return false;
+        }
+        continue;
+      }
+      if (m.removedNodes && m.removedNodes.length) {
+        for (const node of m.removedNodes) {
+          if (node.nodeType === 1 && node.id !== BANNER_ID) return false;
+        }
+        continue;
+      }
+    }
+    return true;
+  }
+
   function maybeAutoScan() {
     chrome.storage.local.get({ autoScan: true }, (settings) => {
       if (!settings.autoScan) return;
       const hasPassword = Boolean(document.querySelector('input[type="password"]'));
       const emailPage = isEmailHost(location.hostname);
-      if (!hasPassword && !emailPage) return;
+      if (hasPassword || emailPage) {
+        clearTimeout(autoTimer);
+        autoTimer = setTimeout(() => scanPage(false), emailPage ? 1400 : 700);
+      }
 
-      clearTimeout(autoTimer);
-      autoTimer = setTimeout(() => scanPage(false), emailPage ? 1400 : 700);
+      if (observerAttached) return;
+      observerAttached = true;
 
       if (emailPage) {
-        const observer = new MutationObserver(() => {
+        const observer = new MutationObserver((mutations) => {
+          if (isOwnBannerMutation(mutations)) return;
           const body = findEmailBody();
           const current = body
             ? body.innerText.replace(/\s+/g, " ").trim()
@@ -284,6 +350,23 @@
           }
         });
         observer.observe(document.documentElement, { childList: true, subtree: true });
+      } else {
+        // AUDIT-13: Watch non-email pages for SPA-injected login forms and route changes.
+        const spaObserver = new MutationObserver((mutations) => {
+          if (isOwnBannerMutation(mutations)) return;
+          const hasPwNow = Boolean(document.querySelector('input[type="password"]'));
+          if (hasPwNow !== lastHadPassword || location.href !== lastScannedUrl) {
+            scheduleSpaCheck();
+          }
+        });
+        spaObserver.observe(document.documentElement, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["type"],
+        });
+        window.addEventListener("popstate", scheduleSpaCheck);
+        window.addEventListener("hashchange", scheduleSpaCheck);
       }
     });
   }

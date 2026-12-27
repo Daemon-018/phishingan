@@ -48,8 +48,15 @@
 
       <div class="actions">
         <button id="scan" class="primary" type="button">Scan this page</button>
+        <button id="open-dashboard" class="icon-btn" type="button" title="Open Security Dashboard" aria-label="Open Security Dashboard" style="padding:0 10px;width:auto;font-size:12px;">Dashboard</button>
         <span id="mode" class="mode" hidden></span>
       </div>
+
+      <div id="feedback-bar" style="display:flex;gap:6px;margin-top:8px;" hidden>
+        <button id="report-fp" type="button" style="flex:1;font-size:11px;padding:6px;border-radius:8px;border:1px solid #263248;background:#111827;color:#cbd5e1;cursor:pointer;">Report false positive</button>
+        <button id="report-fn" type="button" style="flex:1;font-size:11px;padding:6px;border-radius:8px;border:1px solid #263248;background:#111827;color:#cbd5e1;cursor:pointer;">Report missed threat</button>
+      </div>
+      <p id="feedback-msg" style="font-size:11px;color:#22d3a5;margin:6px 0 0;" hidden></p>
 
       <section id="details" class="details" hidden>
         <h2>Why</h2>
@@ -72,14 +79,14 @@
             <strong>Auto-scan</strong>
             <small>Check email and login pages when they open.</small>
           </span>
-          <input id="auto-scan" type="checkbox" />
+          <input id="auto-scan" type="checkbox" aria-label="Enable auto-scan for email and login pages" />
         </label>
         <label class="row">
           <span>
             <strong>Desktop alerts</strong>
             <small>Show a notification for high-risk pages.</small>
           </span>
-          <input id="notifications" type="checkbox" />
+          <input id="notifications" type="checkbox" aria-label="Enable desktop alerts for high-risk pages" />
         </label>
         <p class="privacy">
           Everything runs on your device. Page text and links are never uploaded, and no API
@@ -87,7 +94,7 @@
         </p>
       </section>
 
-      <p id="footer" class="foot">Model v1 · logistic regression · runs offline</p>
+      <p id="footer" class="foot">PhishinGAN 6.1.0 · Model v6.1 · runs offline</p>
     </main>
 
     <script src="popup.js"></script>

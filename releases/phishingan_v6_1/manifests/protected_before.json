@@ -1,0 +1,97 @@
+﻿[
+    {
+        "file":  "models\\phishingan.joblib",
+        "sha256":  "CEE2194DBD041D5DA8F894DC581F1A52B8AE35955A7FC11531FA2259BA24130F",
+        "size_bytes":  828968
+    },
+    {
+        "file":  "extension\\model\\model.json",
+        "sha256":  "3A40844731494D91B82423A1A9ECD425C10F262759379F4E1FF42163ADB13102",
+        "size_bytes":  1205582
+    },
+    {
+        "file":  "extension\\lib\\phishingan.js",
+        "sha256":  "471B806FF4498B1DAF39261680E3EE8CDE162494968FDA94A1043CE02FB52129",
+        "size_bytes":  71328
+    },
+    {
+        "file":  "extension\\background.js",
+        "sha256":  "1157D3A58F062D8E1C1605867E08684500DFC4BD8F4CE9B3F6646F2F8E1F3C51",
+        "size_bytes":  6059
+    },
+    {
+        "file":  "src\\phishingan\\api.py",
+        "sha256":  "37C15CE058FF03B224DBA15AE1D737BDA4A40367782DD79FE8BA945551D75121",
+        "size_bytes":  12982
+    },
+    {
+        "file":  "src\\phishingan\\scanner.py",
+        "sha256":  "7621793827F703479D5FB2447BA68A1ABA858E9235966F8440DD8ADA5F3B491B",
+        "size_bytes":  7678
+    },
+    {
+        "file":  "releases\\v4_candidate\\phishingan_v4_candidate.joblib",
+        "sha256":  "DD110135ECCD1A662671FD4531580F07F9F3424C7A7F1C847DBED05CED4E9EEA",
+        "size_bytes":  829276
+    },
+    {
+        "file":  "releases\\v4_candidate\\model_v4_candidate.json",
+        "sha256":  "06E8D16B4EF698FC8C3C1B617D02C18CC057543A50B8335D16353DD431B6FB39",
+        "size_bytes":  1205636
+    },
+    {
+        "file":  "releases\\phishingan_5_3_rc\\extension\\lib\\phishingan.js",
+        "sha256":  "2FACBE35A2F8058EB6FC3C97E6986446588EB0851B0828865E4C09C9E8CDAC60",
+        "size_bytes":  83953
+    },
+    {
+        "file":  "releases\\phishingan_5_3_rc\\extension\\model\\model.json",
+        "sha256":  "06E8D16B4EF698FC8C3C1B617D02C18CC057543A50B8335D16353DD431B6FB39",
+        "size_bytes":  1205636
+    },
+    {
+        "file":  "releases\\phishingan_v6\\models\\phishingan_v6.joblib",
+        "sha256":  "A67ADA7993E9ED63A0A49E100044D0EB8F958DB148A0F23D7014C3F71F51195E",
+        "size_bytes":  829716
+    },
+    {
+        "file":  "releases\\phishingan_v6\\models\\model_v6.json",
+        "sha256":  "21FD6354C6E4E3058C1CE46A708B32314241EB1A228A396BC0BA5318C51B45FC",
+        "size_bytes":  1206662
+    },
+    {
+        "file":  "releases\\phishingan_v6\\extension\\model\\model.json",
+        "sha256":  "21FD6354C6E4E3058C1CE46A708B32314241EB1A228A396BC0BA5318C51B45FC",
+        "size_bytes":  1206662
+    },
+    {
+        "file":  "releases\\phishingan_v6\\extension\\lib\\phishingan.js",
+        "sha256":  "2FACBE35A2F8058EB6FC3C97E6986446588EB0851B0828865E4C09C9E8CDAC60",
+        "size_bytes":  83953
+    },
+    {
+        "file":  "releases\\phishingan_v6\\extension\\content.js",
+        "sha256":  "6455821DECD47D08C1A552930E2A7DA0FCF6471C6C7B404850BE5CC233264AB0",
+        "size_bytes":  13913
+    },
+    {
+        "file":  "releases\\phishingan_v6\\extension\\background.js",
+        "sha256":  "F9C92143FC010ED1D102E3D6AE84F3FCCF7D5ADE173DB23C532552CB09A065C1",
+        "size_bytes":  10773
+    },
+    {
+        "file":  "releases\\phishingan_v6\\extension\\dashboard.html",
+        "sha256":  "AB1D9E49DC9B726E7C6AFCF39B10113A9EE32537265192CEB6E6F838CFCBDA23",
+        "size_bytes":  8300
+    },
+    {
+        "file":  "releases\\phishingan_v6\\extension\\dashboard.js",
+        "sha256":  "45187855D6B34C86A889535849F097F1B0AD1E893D35629EAFAA7C9AEE3E7737",
+        "size_bytes":  6604
+    },
+    {
+        "file":  "releases\\phishingan_v6\\datasets\\dataset_v6.csv",
+        "sha256":  "998C211EAEB917C334813D23EC56033B26B73956E0ACD50CF0316E3ED911CF80",
+        "size_bytes":  34593783
+    }
+]

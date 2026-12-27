@@ -39,3 +39,32 @@ def test_index_is_served():
         response = client.get("/")
         assert response.status_code == 200
         assert "PhishinGAN" in response.text
+
+
+def test_alerts_and_metrics_endpoints():
+    with TestClient(app) as client:
+        metrics = client.get("/api/metrics")
+        assert metrics.status_code == 200
+        assert "alert_summary" in metrics.json()
+
+        created = client.post(
+            "/api/alerts",
+            json={
+                "title": "Test phishing alert",
+                "sender": "bad@example.tk",
+                "url": "hxxps://example[.]tk/login",
+                "verdict": "phishing",
+                "risk_score": 91,
+                "source": "extension",
+            },
+        )
+        assert created.status_code == 200
+        alert_id = created.json()["alert"]["id"]
+
+        listed = client.get("/api/alerts")
+        assert listed.status_code == 200
+        assert any(a["id"] == alert_id for a in listed.json()["alerts"])
+
+        updated = client.patch(f"/api/alerts/{alert_id}", json={"status": "resolved"})
+        assert updated.status_code == 200
+        assert updated.json()["alert"]["status"] == "resolved"

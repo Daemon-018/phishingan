@@ -36,3 +36,10 @@ reports/figures/
 # OS noise
 .DS_Store
 Thumbs.db
+
+# Isolated release scratch datasets, joblib copies, and temp browser staging
+releases/**/datasets/*.csv
+releases/**/models/*.joblib
+releases/**/ff_stage/
+releases/**/logs/_*.json
+releases/**/artifacts/_*.json

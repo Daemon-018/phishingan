@@ -290,4 +290,53 @@ el.notifications.addEventListener("change", () => {
   });
 });
 
+const openDashBtn = document.getElementById("open-dashboard");
+if (openDashBtn) {
+  openDashBtn.addEventListener("click", () => {
+    chrome.tabs.create({ url: chrome.runtime.getURL("dashboard.html") });
+  });
+}
+
+const fbBar = document.getElementById("feedback-bar");
+const fbMsg = document.getElementById("feedback-msg");
+async function sendFeedback(feedbackType) {
+  if (!lastResult) return;
+  const resp = await sendToBackground({
+    type: "SUBMIT_FEEDBACK",
+    payload: {
+      feedbackType,
+      host: lastResult.hostname || "",
+      verdict: lastResult.verdict || "",
+      risk_score: lastResult.risk_score || 0,
+    },
+  });
+  if (fbMsg) {
+    fbMsg.hidden = false;
+    fbMsg.textContent =
+      resp && resp.ok
+        ? "Saved locally for review (does not auto-whitelist)."
+        : "Could not save feedback.";
+  }
+}
+const rfp = document.getElementById("report-fp");
+const rfn = document.getElementById("report-fn");
+if (rfp) {
+  rfp.addEventListener("click", () => {
+    const t =
+      lastResult && lastResult.verdict === "phishing"
+        ? "false_positive_phishing"
+        : "false_positive_suspicious";
+    sendFeedback(t);
+  });
+}
+if (rfn) {
+  rfn.addEventListener("click", () => sendFeedback("false_negative"));
+}
+const _origRenderResult = renderResult;
+renderResult = function (result) {
+  _origRenderResult(result);
+  if (fbBar) fbBar.hidden = !result;
+  if (fbMsg) fbMsg.hidden = true;
+};
+
 init();

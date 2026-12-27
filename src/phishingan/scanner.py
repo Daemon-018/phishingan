@@ -52,7 +52,7 @@ class Scanner:
             raise ValueError("message is too short to analyse")
 
         feats = extract_features(message)
-        signals = rule_signals(feats)
+        signals = rule_signals(feats, message)
         rule_points = sum(signal["weight"] for signal in signals)
         rule_score = min(1.0, rule_points / 10.0)
 
