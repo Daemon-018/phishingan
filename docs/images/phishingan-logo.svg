@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#060a14"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#22d3a5"/>
+      <stop offset="55%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="eyeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff5d6c"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded dark app badge -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="8"/>
+
+  <!-- Subtle outer cyber shield glow ring -->
+  <path d="M256 76 L404 138 V264 C404 352 338 416 256 442 C174 416 108 352 108 264 V138 Z"
+        fill="#0b1220" stroke="url(#shieldGrad)" stroke-width="18" stroke-linejoin="round"/>
+
+  <!-- Inner shield bevel -->
+  <path d="M256 106 L376 156 V262 C376 334 322 387 256 410 C190 387 136 334 136 262 V156 Z"
+        fill="#0f172a" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Stylized cyber eye (sees through phishing illusions) -->
+  <path d="M162 248 C192 198 224 184 256 184 C288 184 320 198 350 248 C320 298 288 312 256 312 C224 312 192 298 162 248 Z"
+        fill="#060a14" stroke="#22d3ee" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- Crimson iris ring -->
+  <circle cx="256" cy="248" r="46" fill="url(#eyeGrad)"/>
+  <circle cx="256" cy="248" r="34" fill="none" stroke="#1b0b10" stroke-width="5"/>
+
+  <!-- Three geometric tomoe-inspired arcs inside iris -->
+  <circle cx="256" cy="216" r="7" fill="#0b1220"/>
+  <circle cx="228" cy="264" r="7" fill="#0b1220"/>
+  <circle cx="284" cy="264" r="7" fill="#0b1220"/>
+
+  <!-- Crisp dark pupil + highlight -->
+  <circle cx="256" cy="248" r="14" fill="#060a14"/>
+  <circle cx="268" cy="234" r="6" fill="#ffffff" opacity="0.9"/>
+
+  <!-- Subtle check accent at bottom of shield -->
+  <path d="M232 346 L248 362 L284 326" fill="none" stroke="#22d3a5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

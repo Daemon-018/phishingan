@@ -1,3 +1,7 @@
+<div align="center">
+  <img src="docs/images/phishingan-logo.png" alt="PhishinGAN logo" width="128" height="128">
+</div>
+
 # PhishinGAN
 
 <div align="center">
