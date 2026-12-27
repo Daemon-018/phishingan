@@ -1,6 +1,6 @@
 # Installing PhishinGAN 6.1.0 in Chrome
 
-![How to install PhishinGAN 6.1.0 in Google Chrome](images/chrome-install-guide.svg)
+![How to install PhishinGAN 6.1.0 in Google Chrome](images/chrome-install-guide.png)
 
 No Chrome Web Store account, Python setup, or API key is needed. Everything runs locally in your browser.
 
