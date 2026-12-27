@@ -92,7 +92,9 @@ Or download the source ZIP from GitHub: **Code → Download ZIP**, then unzip it
 
 ### Chrome, Edge, Brave, Opera, Vivaldi
 
-These browsers all support the same Manifest V3 folder.
+![How to install PhishinGAN 6.1.0 in Google Chrome](docs/images/chrome-install-guide.svg)
+
+These browsers all support the same Manifest V3 folder. See the [visual Chrome install guide](docs/INSTALL_CHROME.md) for troubleshooting tips.
 
 1. Open your browser’s extensions page:
 
