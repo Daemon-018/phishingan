@@ -1,48 +1,95 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#060a14"/>
+    <linearGradient id="badgeFace" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#17233a"/>
+      <stop offset="45%" stop-color="#0d1526"/>
+      <stop offset="100%" stop-color="#050811"/>
     </linearGradient>
-    <linearGradient id="shieldGrad" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#22d3a5"/>
-      <stop offset="55%" stop-color="#06b6d4"/>
-      <stop offset="100%" stop-color="#2563eb"/>
+    <linearGradient id="badgeRim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#090d16"/>
     </linearGradient>
-    <linearGradient id="eyeGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ff5d6c"/>
-      <stop offset="100%" stop-color="#e11d48"/>
+    <linearGradient id="shieldRim" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="38%" stop-color="#22d3ee"/>
+      <stop offset="75%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
     </linearGradient>
+    <linearGradient id="shieldFace" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#162238"/>
+      <stop offset="50%" stop-color="#0c1424"/>
+      <stop offset="100%" stop-color="#070c17"/>
+    </linearGradient>
+    <radialGradient id="socketGrad" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#02050c"/>
+      <stop offset="75%" stop-color="#070d19"/>
+      <stop offset="100%" stop-color="#102033"/>
+    </radialGradient>
+    <radialGradient id="iris3d" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ff8fa3"/>
+      <stop offset="28%" stop-color="#ff4d63"/>
+      <stop offset="72%" stop-color="#be123c"/>
+      <stop offset="100%" stop-color="#6b0f26"/>
+    </radialGradient>
+    <radialGradient id="glossTop" cx="42%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drop3d" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="eyeClip">
+      <path d="M164 248 C194 200 225 186 256 186 C287 186 318 200 348 248 C318 296 287 310 256 310 C225 310 194 296 164 248 Z"/>
+    </clipPath>
   </defs>
 
-  <!-- Rounded dark app badge -->
-  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="8"/>
+  <!-- 3D app badge base + bevel rim -->
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#badgeFace)" stroke="url(#badgeRim)" stroke-width="10"/>
+  <!-- Top glass sheen -->
+  <path d="M124 22 H388 A102 102 0 0 1 486 108 C390 156 196 162 26 112 A102 102 0 0 1 124 22 Z" fill="url(#glossTop)"/>
 
-  <!-- Subtle outer cyber shield glow ring -->
-  <path d="M256 76 L404 138 V264 C404 352 338 416 256 442 C174 416 108 352 108 264 V138 Z"
-        fill="#0b1220" stroke="url(#shieldGrad)" stroke-width="18" stroke-linejoin="round"/>
+  <!-- 3D Shield extrusion & body -->
+  <g filter="url(#drop3d)">
+    <path d="M256 84 L406 146 V268 C406 356 340 422 256 448 C172 422 106 356 106 268 V146 Z"
+          fill="#061224"/>
+    <path d="M256 72 L404 134 V262 C404 350 338 414 256 440 C174 414 108 350 108 262 V134 Z"
+          fill="url(#shieldFace)" stroke="url(#shieldRim)" stroke-width="18" stroke-linejoin="round"/>
+    <!-- Specular inner ridge on top of shield -->
+    <path d="M256 96 L382 148 V260 C382 335 326 390 256 413 C186 390 130 335 130 260 V148 Z"
+          fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="3" stroke-linejoin="round"/>
+  </g>
 
-  <!-- Inner shield bevel -->
-  <path d="M256 106 L376 156 V262 C376 334 322 387 256 410 C190 387 136 334 136 262 V156 Z"
-        fill="#0f172a" stroke="#1e293b" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Recessed 3D eye socket -->
+  <path d="M160 248 C192 196 224 182 256 182 C288 182 320 196 352 248 C320 300 288 314 256 314 C224 314 192 300 160 248 Z"
+        fill="url(#socketGrad)" stroke="#22d3ee" stroke-width="9" stroke-linejoin="round" filter="url(#softGlow)"/>
 
-  <!-- Stylized cyber eye (sees through phishing illusions) -->
-  <path d="M162 248 C192 198 224 184 256 184 C288 184 320 198 350 248 C320 298 288 312 256 312 C224 312 192 298 162 248 Z"
-        fill="#060a14" stroke="#22d3ee" stroke-width="10" stroke-linejoin="round"/>
+  <!-- Moving iris group (clipped inside eye socket) -->
+  <g clip-path="url(#eyeClip)">
+    <g id="iris-group" transform="translate(0, 0)">
+      <circle cx="256" cy="248" r="46" fill="url(#iris3d)"/>
+      <circle cx="256" cy="248" r="34" fill="none" stroke="#1b0b10" stroke-width="5"/>
+      <circle cx="256" cy="216" r="7" fill="#0b1220"/>
+      <circle cx="228" cy="264" r="7" fill="#0b1220"/>
+      <circle cx="284" cy="264" r="7" fill="#0b1220"/>
+      <circle cx="256" cy="248" r="14" fill="#050811"/>
+      <ellipse cx="268" cy="232" rx="8" ry="6" transform="rotate(-20 268 232)" fill="#ffffff" opacity="0.92"/>
+      <circle cx="242" cy="262" r="3.5" fill="#ffd6e0" opacity="0.65"/>
+    </g>
+    <!-- Soft inner eyelid shadow along top curve -->
+    <path d="M156 248 C190 192 224 178 256 178 C288 178 322 192 356 248" fill="none" stroke="#000000" stroke-opacity="0.55" stroke-width="10"/>
+  </g>
 
-  <!-- Crimson iris ring -->
-  <circle cx="256" cy="248" r="46" fill="url(#eyeGrad)"/>
-  <circle cx="256" cy="248" r="34" fill="none" stroke="#1b0b10" stroke-width="5"/>
-
-  <!-- Three geometric tomoe-inspired arcs inside iris -->
-  <circle cx="256" cy="216" r="7" fill="#0b1220"/>
-  <circle cx="228" cy="264" r="7" fill="#0b1220"/>
-  <circle cx="284" cy="264" r="7" fill="#0b1220"/>
-
-  <!-- Crisp dark pupil + highlight -->
-  <circle cx="256" cy="248" r="14" fill="#060a14"/>
-  <circle cx="268" cy="234" r="6" fill="#ffffff" opacity="0.9"/>
-
-  <!-- Subtle check accent at bottom of shield -->
+  <!-- 3D Emerald checkmark with shadow -->
+  <path d="M232 352 L248 368 L284 332" fill="none" stroke="#000000" stroke-opacity="0.5" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
   <path d="M232 346 L248 362 L284 326" fill="none" stroke="#22d3a5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M233 344 L248 359 L283 324" fill="none" stroke="#99f6e4" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

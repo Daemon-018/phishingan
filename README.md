@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="docs/images/phishingan-logo.png" alt="PhishinGAN logo" width="128" height="128">
+  <img src="docs/images/phishingan-logo-animated.gif" alt="PhishinGAN 3D animated logo" width="144" height="144">
 </div>
 
 # PhishinGAN
