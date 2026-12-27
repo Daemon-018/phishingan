@@ -31,6 +31,8 @@ INCLUDE = [
     "popup.html",
     "popup.css",
     "popup.js",
+    "dashboard.html",
+    "dashboard.js",
     "lib",
     "model",
     "icons",
